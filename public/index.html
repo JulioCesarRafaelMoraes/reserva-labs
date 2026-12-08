@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Página única do front end (camada de interface), servida pelo Express.
+  Sem scripts inline: o helmet (CSP) só aceita scripts do próprio servidor.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva de Laboratórios</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Reserva de Laboratórios</h1>
+    <div id="barra-usuario" hidden>
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tela-auth">
+      <div class="cartao">
+        <h2>Entrar</h2>
+        <form id="form-login">
+          <label>E-mail <input type="email" id="login-email" required></label>
+          <label>Senha <input type="password" id="login-senha" required></label>
+          <button type="submit">Entrar</button>
+          <p class="msg" id="msg-login" role="alert"></p>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Criar conta de aluno</h2>
+        <form id="form-cadastro">
+          <label>Nome <input type="text" id="cad-nome" required minlength="2" maxlength="100"></label>
+          <label>E-mail <input type="email" id="cad-email" required></label>
+          <label>Senha (8+ caracteres, letras e números)
+            <input type="password" id="cad-senha" required minlength="8" maxlength="72"></label>
+          <button type="submit">Cadastrar</button>
+          <p class="msg" id="msg-cadastro" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="tela-app" hidden>
+      <div class="cartao">
+        <h2>Nova reserva</h2>
+        <form id="form-reserva">
+          <label>Sala <select id="reserva-sala" required></select></label>
+          <label>Data <input type="date" id="reserva-data" required></label>
+          <label>Início <input type="time" id="reserva-inicio" required></label>
+          <label>Fim <input type="time" id="reserva-fim" required></label>
+          <button type="submit">Reservar</button>
+          <p class="msg" id="msg-reserva" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Reservas</h2>
+        <div id="estado-reservas" class="estado"></div>
+        <div class="rolagem">
+          <table id="tabela-reservas" hidden>
+            <thead>
+              <tr><th>Sala</th><th>Data</th><th>Horário</th><th>Aluno</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="corpo-reservas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Salas</h2>
+        <div id="estado-salas" class="estado"></div>
+        <ul id="lista-salas"></ul>
+      </div>
+
+      <div id="area-coord" hidden>
+        <div class="cartao">
+          <h2>Cadastrar sala (coordenador)</h2>
+          <form id="form-sala">
+            <label>Nome <input type="text" id="sala-nome" required minlength="2" maxlength="60"></label>
+            <label>Capacidade <input type="number" id="sala-capacidade" required min="1" max="500"></label>
+            <label>Descrição <input type="text" id="sala-descricao" maxlength="200"></label>
+            <button type="submit">Salvar sala</button>
+            <p class="msg" id="msg-sala" role="alert"></p>
+          </form>
+        </div>
+        <div class="cartao">
+          <h2>Reservas ativas por sala</h2>
+          <div id="estado-resumo" class="estado"></div>
+          <ul id="lista-resumo"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
